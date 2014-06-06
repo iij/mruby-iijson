@@ -512,6 +512,7 @@ static int
 json_parse_value(struct json_parser *parser, mrb_value *result)
 {
   mrb_state *mrb = parser->mrb;
+  *result = mrb_hash_new(mrb);
   int ch;
 
   do {
