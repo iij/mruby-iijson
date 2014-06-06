@@ -31,7 +31,13 @@ module JSON
     end
 
     pretty = options[:pretty_print]
-    indent = options[:indent_with].class == Fixnum ? " " * options[:indent_with] : options[:indent_with]
+    
+    if pretty
+      indent = options[:indent_with].class == Fixnum ? " " * options[:indent_with] : options[:indent_with]
+    else
+      indent = ""
+    end
+
     nl = pretty ? "\n" : ""
 
     if obj == false
